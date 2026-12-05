@@ -1,0 +1,632 @@
+/*==================================================
+    Flash Cards Landing
+==================================================*/
+
+:root{
+    --blue:#2864FD;
+    --blue2:#3058FD;
+    --blue3:#1F8DFE;
+    --blue4:#50ABFE;
+
+    --yellow:#F5AB03;
+    --yellow2:#FEC821;
+
+    --text:#111827;
+    --text-light:#5b6472;
+
+    --white:#ffffff;
+
+    --radius:28px;
+
+    --shadow:
+    0 12px 40px rgba(40,100,253,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    color:var(--text);
+
+    background:
+    linear-gradient(
+    135deg,
+
+    #ffffff 0%,
+    rgba(40,100,253,.07) 18%,
+    #ffffff 40%,
+    rgba(31,141,254,.08) 63%,
+    #ffffff 82%,
+    rgba(254,200,33,.09) 100%);
+
+    background-size:300% 300%;
+    animation:gradient 18s ease infinite;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+@keyframes gradient{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+}
+
+img{
+display:block;
+max-width:100%;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+.container{
+
+width:min(1180px,92%);
+
+margin:auto;
+}
+
+
+/*==================================
+Floating cards
+==================================*/
+
+.floating-layer{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.card{
+position:absolute;
+width:180px;
+height:120px;
+perspective:1200px;
+opacity:.35;
+transition:.35s;
+pointer-events:auto;
+}
+
+.card:hover{
+opacity:.95;
+}
+
+.card-inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+animation:flip 16s linear infinite;
+transition:.5s;
+}
+
+.card:hover .card-inner{
+animation-play-state:paused;
+transform:scale(1.06);
+}
+
+.card-front,
+.card-back{
+position:absolute;
+inset:0;
+border-radius:22px;
+background:
+rgba(255,255,255,.65);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.7);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:18px;
+box-shadow:0 20px 60px rgba(0,0,0,.06);
+backface-visibility:hidden;
+}
+
+.card-front h3{
+font-size:20px;
+font-weight:700;
+}
+
+.card-back{
+transform:rotateY(180deg);
+font-size:15px;
+line-height:1.45;
+color:var(--text-light);
+}
+
+@keyframes flip{
+
+0%{transform:rotateY(0);}
+
+45%{transform:rotateY(0);}
+
+55%{transform:rotateY(180deg);}
+
+95%{transform:rotateY(180deg);}
+
+100%{transform:rotateY(360deg);}
+}
+
+.float1{
+left:3%;
+top:12%;
+animation:float1 18s ease-in-out infinite;
+}
+
+.float2{
+left:16%;
+top:65%;
+animation:float2 20s ease-in-out infinite;
+}
+
+.float3{
+left:34%;
+top:18%;
+animation:float3 22s ease-in-out infinite;
+}
+
+.float4{
+right:8%;
+top:14%;
+animation:float4 19s ease-in-out infinite;
+}
+
+.float5{
+right:20%;
+top:62%;
+animation:float5 17s ease-in-out infinite;
+
+}
+
+.float6{
+left:55%;
+top:74%;
+animation:float6 23s ease-in-out infinite;
+}
+
+.float7{
+left:73%;
+top:35%;
+animation:float7 21s ease-in-out infinite;
+}
+
+.float8{
+left:45%;
+top:5%;
+animation:float8 25s ease-in-out infinite;
+}
+
+@keyframes float1{
+
+50%{
+transform:
+translateY(-35px)
+rotate(-6deg);
+}
+}
+
+@keyframes float2{
+
+50%{
+transform:
+translateY(25px)
+rotate(7deg);
+}
+}
+
+@keyframes float3{
+
+50%{
+transform:
+translate(-20px,-25px)
+rotate(8deg);
+}
+}
+
+@keyframes float4{
+
+50%{
+transform:
+translateY(40px)
+rotate(-8deg);
+}
+}
+
+@keyframes float5{
+
+50%{
+transform:
+translate(-15px,-18px)
+rotate(5deg);
+}
+}
+
+@keyframes float6{
+
+50%{
+transform:
+translateY(-45px)
+rotate(-5deg);
+}
+}
+
+@keyframes float7{
+
+50%{
+transform:
+translate(18px,-28px)
+rotate(9deg);
+}
+}
+
+@keyframes float8{
+
+50%{
+transform:
+translateY(38px)
+rotate(-6deg);
+}
+}
+
+
+/*==================================
+Hero
+==================================*/
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding-inline:20px;
+position:relative;
+}
+
+.logo{
+width:128px;
+height:128px;
+border-radius:32px;
+margin-bottom:34px;
+filter:
+drop-shadow(0 16px 40px rgba(40,100,253,.18));
+}
+
+.hero h1{
+font-size:clamp(44px,7vw,82px);
+font-weight:800;
+letter-spacing:-2px;
+}
+
+.subtitle{
+margin-top:18px;
+font-size:clamp(20px,2vw,28px);
+color:var(--text-light);
+max-width:720px;
+line-height:1.6;
+}
+
+.download-buttons{
+margin-top:48px;
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.button{
+    padding:18px 34px;
+    border-radius:999px;
+    font-weight:600;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease,
+        color .3s ease;
+
+    box-shadow:var(--shadow);
+}
+
+.primary{
+    background:var(--blue);
+    color:white;
+}
+
+.unavailable{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    cursor:not-allowed;
+    opacity:.65;
+    box-shadow:none;
+}
+
+.secondary{
+    background:white;
+    color:var(--blue);
+}
+
+.apk{
+    background:linear-gradient(
+        90deg,
+        var(--yellow),
+        var(--yellow2)
+    );
+
+    color:#222;
+}
+
+.button:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 20px 60px rgba(40,100,253,.18);
+}
+
+.primary:hover{
+    background:var(--blue2);
+}
+
+.secondary:hover{
+    background:#f8fbff;
+}
+
+.apk:hover{
+    background:linear-gradient(
+        90deg,
+        #f8b400,
+        #ffd84d
+    );
+}
+
+.apk-dialog{
+    position:fixed;
+    inset:50% auto auto 50%;
+    margin:0;
+    transform:translate(-50%, -50%);
+    width:min(620px, calc(100% - 32px));
+    max-height:min(80vh, 720px);
+    padding:0;
+    border:1px solid rgba(20,35,70,.12);
+    border-radius:24px;
+    color:var(--text, #172033);
+    background:#fff;
+    box-shadow:0 28px 90px rgba(14,28,58,.28);
+}
+
+.apk-dialog::backdrop{ background:rgba(13,23,43,.52); backdrop-filter:blur(4px); }
+.apk-dialog__header{ display:flex; align-items:center; gap:14px; padding:22px 24px; border-bottom:1px solid #edf0f5; }
+.apk-dialog__header h2{ margin:0; flex:1; font-size:22px; }
+.apk-dialog__close{ border:0; background:transparent; color:#687386; font-size:30px; line-height:1; cursor:pointer; }
+.apk-dialog__content{ padding:12px 20px 20px; overflow:auto; }
+.apk-dialog__status{ padding:18px 8px; color:#687386; text-align:center; }
+.apk-version{ padding:14px 4px; border-bottom:1px solid #edf0f5; }
+.apk-version:last-child{ border-bottom:0; }
+.apk-version__row{ display:flex; align-items:center; gap:12px; }
+.apk-version__file{ flex:1; min-width:0; overflow-wrap:anywhere; text-align:left; font-weight:600; }
+.apk-version__download{ display:grid; width:42px; height:42px; flex:none; place-items:center; border-radius:12px; background:#f2f6ff; transition:background .2s, transform .2s; }
+.apk-version__download:hover{ background:#e4edff; transform:translateY(-2px); }
+.apk-version__download img{ width:24px; height:24px; }
+.apk-version__icon{ width:28px; height:28px; flex:none; }
+.apk-version__changes{ margin:12px 0 0 40px; color:#566176; font-size:14px; text-align:right; }
+.apk-version__changes summary{ list-style:none; }
+.apk-version__changes summary::-webkit-details-marker{ display:none; }
+.apk-version__changes summary::marker{ content:""; }
+.apk-version__changes summary{ cursor:pointer; color:#2864FD; font-weight:600; }
+.apk-version__description{ margin-top:9px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; }
+@media(max-width:480px){ .apk-dialog__header{ padding:18px; } .apk-dialog__content{ padding:8px 14px 16px; } .apk-version__file{ font-size:14px; } }
+
+
+/*==================================================
+    About
+==================================================*/
+
+.about{
+    padding:100px 0;
+    text-align:center;
+}
+
+.about h2{
+    font-size:clamp(34px,5vw,56px);
+    margin-bottom:28px;
+    letter-spacing:-1px;
+}
+
+.about p{
+    max-width:920px;
+    margin:auto;
+    color:var(--text-light);
+    font-size:22px;
+    line-height:1.9;
+}
+
+
+/*==================================================
+    Features
+==================================================*/
+
+.features {
+    padding: 80px 0;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 46px;
+    margin-bottom: 60px;
+}
+
+.features-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    flex: 0 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.feature-item img,
+.feature-item svg {
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--blue);
+}
+
+.feature-item span {
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text);
+}
+
+
+/*==================================================
+    Screenshots
+==================================================*/
+
+.screens{
+    padding:120px 0;
+}
+
+.screens h2{
+    text-align:center;
+    font-size:clamp(34px,5vw,56px);
+    margin-bottom:60px;
+}
+
+.screens-row{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:28px;
+    flex-wrap:wrap;
+}
+
+.screens-row img{
+    width:230px;
+    border-radius:32px;
+
+    box-shadow:
+    0 20px 80px rgba(0,0,0,.12);
+
+    transition:
+    transform .45s,
+    box-shadow .45s;
+    cursor:pointer;
+}
+
+.screens-row img:hover{
+    transform:
+    translateY(-18px)
+    scale(1.06);
+
+    box-shadow:
+    0 35px 100px rgba(40,100,253,.18);
+}
+
+
+/*==================================================
+    Footer
+==================================================*/
+
+footer{
+    width:min(1180px,92%);
+    margin:auto;
+    padding:70px 0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    text-align:center;
+    border-top:1px solid rgba(0,0,0,.08);
+    color:var(--text-light);
+}
+
+footer div{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+footer a{
+    transition:.25s;
+}
+
+footer a:hover{
+    color:var(--blue);
+}
+
+
+/*==================================================
+    Selection
+==================================================*/
+
+::selection{
+    background:var(--blue);
+    color:white;
+}
+
+
+/*==================================================
+    Scrollbar
+==================================================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:white;
+}
+
+::-webkit-scrollbar-thumb{
+    background:
+    linear-gradient(
+    var(--blue),
+    var(--blue3)
+    );
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:
+    linear-gradient(
+    var(--blue2),
+    var(--blue4)
+    );
+
+}
